@@ -1,0 +1,29 @@
+{
+  "id": "protocol",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "Evaluation protocol and its limits",
+  "synthetic": false,
+  "population": "w01 validation week",
+  "source": {
+    "path": "configs/evaluation.yaml",
+    "sha256": "117a423ced39cbd62dacb4d2d4fe81f3015154092caef6060d8a256fc03064e6"
+  },
+  "values": {
+    "version": "1.0",
+    "selection_customers": 35954,
+    "reporting_customers": 36065,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "spent_folds": [
+      "w00_test"
+    ]
+  },
+  "notes": [
+    "Retrospective governance, not a holdout: w01 was used for early stopping, the margin weight and earlier decisions before this split existed.",
+    "The test week w00 is spent: scored once on a 25% sample and never used again.",
+    "Offline replay of one week: no causal or online claim."
+  ]
+}

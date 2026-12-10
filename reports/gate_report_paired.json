@@ -1,0 +1,355 @@
+{
+  "mode": "paired",
+  "candidate": "none",
+  "champion": "v1-full",
+  "decision": "INCONCLUSIVE",
+  "statistically_accepted": false,
+  "passed": false,
+  "promotion": {
+    "automatic": false,
+    "performed": false,
+    "note": "The gate reports a decision only. Promotion is a separate, explicit owner action."
+  },
+  "checks": [
+    {
+      "id": "fold_allowed",
+      "rule": "evaluated on an allowed fold",
+      "status": "PASS",
+      "passed": true,
+      "detail": "fold=w01_validation",
+      "waivable": false,
+      "blocking": true
+    },
+    {
+      "id": "fold_same",
+      "rule": "same evaluation fold as champion",
+      "status": "PASS",
+      "passed": true,
+      "detail": "w01_validation vs w01_validation",
+      "waivable": false,
+      "blocking": true
+    },
+    {
+      "id": "beats_baseline",
+      "rule": "beats the best baseline",
+      "status": "PASS",
+      "passed": true,
+      "detail": "0.03448 vs 0.02371",
+      "waivable": true,
+      "blocking": true
+    },
+    {
+      "id": "recall200_guard",
+      "rule": "Recall@200 guard",
+      "status": "PASS",
+      "passed": true,
+      "detail": "identical candidate pools (same customer/article keys for every seed): the Recall@200 difference is exactly 0",
+      "waivable": true,
+      "blocking": true
+    },
+    {
+      "id": "stale_share_cap",
+      "rule": "stale-article share cap",
+      "status": "PASS",
+      "passed": true,
+      "detail": "0.00002 (cap 0.01)",
+      "waivable": true,
+      "blocking": true
+    },
+    {
+      "id": "lists_complete:candidate",
+      "rule": "candidate lists complete (computed)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "3 seed(s) complete for 36065 expected customers",
+      "waivable": false,
+      "blocking": true
+    },
+    {
+      "id": "lists_complete:champion",
+      "rule": "champion lists complete (computed)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "3 seed(s) complete for 36065 expected customers",
+      "waivable": false,
+      "blocking": true
+    },
+    {
+      "id": "population_alignment",
+      "rule": "candidate and champion evaluated on the same customers",
+      "status": "PASS",
+      "passed": true,
+      "detail": "36065 customers, identical segments",
+      "waivable": false,
+      "blocking": true
+    },
+    {
+      "id": "overall_noninferiority",
+      "rule": "paired MAP@12 non-inferiority vs champion",
+      "status": "INCONCLUSIVE",
+      "passed": false,
+      "detail": "delta -0.00033 [-0.00056, -0.00011], bound -0.00050, n=36065, 10000 resamples: CI crosses or touches the non-inferiority bound",
+      "waivable": true,
+      "blocking": true
+    },
+    {
+      "id": "segment_noninferiority:active",
+      "rule": "paired segment non-inferiority: active",
+      "status": "PASS",
+      "passed": true,
+      "detail": "delta -0.00013 [-0.00050, +0.00025], bound -0.00851, n=16195, 10000 resamples: whole CI above the non-inferiority bound",
+      "waivable": true,
+      "blocking": true,
+      "descriptive": false
+    },
+    {
+      "id": "segment_noninferiority:cold_start",
+      "rule": "paired segment non-inferiority: cold_start",
+      "status": "INCONCLUSIVE",
+      "passed": false,
+      "detail": "delta -0.00099 [-0.00181, -0.00024], bound -0.00118, n=2678, 10000 resamples: CI crosses or touches the non-inferiority bound [descriptive segment: not evidence of non-inferiority; blocks only if confidently worse]",
+      "waivable": true,
+      "blocking": false,
+      "descriptive": true
+    },
+    {
+      "id": "segment_noninferiority:lapsed",
+      "rule": "paired segment non-inferiority: lapsed",
+      "status": "PASS",
+      "passed": true,
+      "detail": "delta -0.00026 [-0.00075, +0.00024], bound -0.00279, n=7094, 10000 resamples: whole CI above the non-inferiority bound",
+      "waivable": true,
+      "blocking": true,
+      "descriptive": false
+    },
+    {
+      "id": "segment_noninferiority:recent",
+      "rule": "paired segment non-inferiority: recent",
+      "status": "PASS",
+      "passed": true,
+      "detail": "delta -0.00053 [-0.00094, -0.00015], bound -0.00272, n=10098, 10000 resamples: whole CI above the non-inferiority bound",
+      "waivable": true,
+      "blocking": true,
+      "descriptive": false
+    },
+    {
+      "id": "topk_coverage_vs_champion",
+      "rule": "top-k article coverage relative to champion",
+      "status": "PASS",
+      "passed": true,
+      "detail": "min ratio over seeds 0.995 (floor 0.9)",
+      "waivable": true,
+      "blocking": true
+    }
+  ],
+  "waivers": [],
+  "paired": {
+    "overall": {
+      "n": 36065,
+      "mean_diff": -0.000332298,
+      "tolerance": 0.0005,
+      "ci_low": -0.000555939,
+      "ci_high": -0.000105037,
+      "resamples": 10000,
+      "rerun_performed": false,
+      "borderline": false,
+      "status": "INCONCLUSIVE",
+      "reason": "CI crosses or touches the non-inferiority bound"
+    },
+    "segments": {
+      "active": {
+        "n": 16195,
+        "mean_diff": -0.000129671,
+        "tolerance": 0.008512773,
+        "ci_low": -0.000497355,
+        "ci_high": 0.000246921,
+        "resamples": 10000,
+        "rerun_performed": false,
+        "borderline": false,
+        "status": "PASS",
+        "reason": "whole CI above the non-inferiority bound",
+        "champion_map": 0.056751818,
+        "candidate_map": 0.056622147
+      },
+      "cold_start": {
+        "n": 2678,
+        "mean_diff": -0.000987804,
+        "tolerance": 0.001177654,
+        "ci_low": -0.001809523,
+        "ci_high": -0.000238524,
+        "resamples": 10000,
+        "rerun_performed": false,
+        "borderline": false,
+        "status": "INCONCLUSIVE",
+        "reason": "CI crosses or touches the non-inferiority bound",
+        "champion_map": 0.007851028,
+        "candidate_map": 0.006863224
+      },
+      "lapsed": {
+        "n": 7094,
+        "mean_diff": -0.000260809,
+        "tolerance": 0.002794742,
+        "ci_low": -0.000753808,
+        "ci_high": 0.000237323,
+        "resamples": 10000,
+        "rerun_performed": false,
+        "borderline": false,
+        "status": "PASS",
+        "reason": "whole CI above the non-inferiority bound",
+        "champion_map": 0.018631613,
+        "candidate_map": 0.018370804
+      },
+      "recent": {
+        "n": 10098,
+        "mean_diff": -0.000533648,
+        "tolerance": 0.002720906,
+        "ci_low": -0.000941817,
+        "ci_high": -0.000145853,
+        "resamples": 10000,
+        "rerun_performed": false,
+        "borderline": false,
+        "status": "PASS",
+        "reason": "whole CI above the non-inferiority bound",
+        "champion_map": 0.018139372,
+        "candidate_map": 0.017605724
+      }
+    },
+    "seed_map": {
+      "candidate": [
+        0.034537232,
+        0.034444775,
+        0.034454605
+      ],
+      "champion": [
+        0.034822731,
+        0.034883917,
+        0.034726858
+      ]
+    }
+  },
+  "completeness": {
+    "candidate": [
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      },
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      },
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      }
+    ],
+    "champion": [
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      },
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      },
+      {
+        "expected_customers": 36065,
+        "customers_with_list": 36065,
+        "missing_customers": 0,
+        "unexpected_customers": 0,
+        "short_pools": 0,
+        "duplicate_slots": 0,
+        "non_finite_scores": 0,
+        "k": 12,
+        "expected_candidates": 200,
+        "lists_complete": true
+      }
+    ]
+  },
+  "coverage": {
+    "per_seed": [
+      {
+        "candidate_distinct": 11350,
+        "champion_distinct": 11271,
+        "ratio": 1.007009138
+      },
+      {
+        "candidate_distinct": 11558,
+        "champion_distinct": 11329,
+        "ratio": 1.020213611
+      },
+      {
+        "candidate_distinct": 11357,
+        "champion_distinct": 11415,
+        "ratio": 0.994918966
+      }
+    ],
+    "min_ratio": 0.994918966,
+    "floor": 0.9,
+    "k": 12
+  },
+  "non_blocking_inconclusive": [
+    "segment_noninferiority:cold_start"
+  ],
+  "superseded_legacy_rules": {
+    "all lists complete": "computed from the scored lists (lists_complete)",
+    "MAP@12 not worse than champion": "paired overall non-inferiority (overall_noninferiority)",
+    "MAP@12 interval reaches champion": "paired overall non-inferiority (independent intervals are not a paired test)",
+    "catalogue coverage floor": "top-k article coverage relative to the champion (topk_coverage_vs_champion)",
+    "no segment regression": "paired per-segment non-inferiority (segment_noninferiority:<segment>)"
+  },
+  "parameters": {
+    "n_boot": 10000,
+    "rerun_boot": 100000,
+    "level": 0.95,
+    "seed": 0,
+    "min_customers_per_comparison": 5000,
+    "min_customers_per_segment": 500,
+    "descriptive_segments": [
+      "cold_start"
+    ],
+    "min_relative_topk_coverage": 0.9,
+    "max_map_drop": 0.0005,
+    "max_segment_relative_drop": 0.15
+  },
+  "evaluated_on": "2026-12-03"
+}

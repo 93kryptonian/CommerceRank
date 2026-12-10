@@ -1,0 +1,47 @@
+{
+  "id": "retrieval",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "Retrieval and candidate generation",
+  "synthetic": false,
+  "population": "all 72,019 customers of the w01 validation week (pre-protocol report)",
+  "source": {
+    "path": "reports/hybrid_report.json",
+    "sha256": "9c70488bab8f5e9342321ea41472b995b32e33b9661ed4363df31883df82a249"
+  },
+  "values": {
+    "recall_200": 0.200860669,
+    "recall_100": 0.140078551,
+    "candidates_per_customer": 200.0,
+    "quotas": {
+      "repurchase": 50,
+      "als": 25,
+      "content": 25,
+      "popularity": 100
+    },
+    "label_pairs": 227910,
+    "reachable_share": 0.178596815,
+    "unreachable_share": 0.821403185,
+    "hit_by_source": {
+      "repurchase": 0.034965557,
+      "als": 0.074292484,
+      "content": 0.03332017,
+      "popularity": 0.118713527
+    },
+    "hit_only_by_source": {
+      "repurchase": 0.026036593,
+      "als": 0.010372515,
+      "content": 0.009600281,
+      "popularity": 0.057768417
+    },
+    "hit_by_multiple": 0.074819008,
+    "recall_200_by_segment": {
+      "active": 0.241318239,
+      "cold_start": 0.160216964,
+      "lapsed": 0.168503075,
+      "recent": 0.169238981
+    }
+  },
+  "notes": [
+    "82% of the purchased (customer, article) pairs are not among the 200 candidates, so no ranker can recover them: retrieval is the ceiling."
+  ]
+}

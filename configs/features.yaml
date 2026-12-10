@@ -1,0 +1,36 @@
+# Feature definitions (Sprint 2). Every feature is computed "as of" a cutoff date from history t_dat <= cutoff.
+feature_version: customer_v1
+
+customer:
+  quantity_cap: 10            # min(quantity, cap) when counting items for shares (bulk rows must not dominate)
+  windows_days: [7, 28, 84]   # recent-activity windows; "last d days" = cutoff - t_dat < d
+  recent_category_days: 84    # window for the recent category mix
+  min_tenure_days: 28         # floor of the active period used in baskets_per_30d (avoids inflated rates for new customers)
+
+  # Fixed vocabularies, so columns are identical in every fold. Anything not listed falls into "other" (product groups).
+  index_groups:
+    ladieswear: Ladieswear
+    divided: Divided
+    menswear: Menswear
+    sport: Sport
+    baby_children: Baby/Children
+  product_groups:
+    upper_body: Garment Upper body
+    lower_body: Garment Lower body
+    full_body: Garment Full body
+    accessories: Accessories
+    underwear: Underwear
+    shoes: Shoes
+    swimwear: Swimwear
+    socks_tights: Socks & Tights
+    nightwear: Nightwear
+
+# Product features (Day 9). Rows = articles with >= 1 sale on or before the cutoff (point-in-time catalogue).
+product_feature_version: product_v1
+
+product:
+  quantity_cap: 10
+  windows_days: [7, 28, 84]       # 7 and 28 are required (ranks, shares, momentum use them)
+  decay_half_life_days: 7         # same as the best Sprint 1 popularity baseline
+  decay_window_days: 90
+  censor_days: 14                 # first sale within this many days of the data start = launch date unknown (censored)

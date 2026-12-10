@@ -1,0 +1,76 @@
+{
+  "challenger": {
+    "model": "LambdaMART",
+    "fold": "w01_validation",
+    "map_12": 0.035642135,
+    "map_12_ci": [
+      0.034645869,
+      0.036643609
+    ],
+    "recall_200": 0.200860669,
+    "lists_complete": 1.0,
+    "catalog_coverage": 0.475408156,
+    "stale_slot_share": 1.8514e-05,
+    "segments": {
+      "active": 0.058004332,
+      "cold_start": 0.009050444,
+      "lapsed": 0.019302365,
+      "recent": 0.018191018
+    },
+    "best_baseline_map_12": 0.024449264,
+    "n_customers": 72019
+  },
+  "passed": true,
+  "checks": [
+    {
+      "rule": "evaluated on an allowed fold",
+      "passed": true,
+      "detail": "fold=w01_validation"
+    },
+    {
+      "rule": "same evaluation fold as champion",
+      "passed": true,
+      "detail": "w01_validation vs w01_validation"
+    },
+    {
+      "rule": "all lists complete",
+      "passed": true,
+      "detail": "lists_complete=1.0"
+    },
+    {
+      "rule": "MAP@12 not worse than champion",
+      "passed": true,
+      "detail": "0.03564 vs 0.03564 (allowed drop 0.0005)"
+    },
+    {
+      "rule": "MAP@12 interval reaches champion",
+      "passed": true,
+      "detail": "upper bound 0.03664 vs champion 0.03564"
+    },
+    {
+      "rule": "beats the best baseline",
+      "passed": true,
+      "detail": "0.03564 vs 0.02445"
+    },
+    {
+      "rule": "Recall@200 guard",
+      "passed": true,
+      "detail": "0.2009 vs 0.2009"
+    },
+    {
+      "rule": "catalogue coverage floor",
+      "passed": true,
+      "detail": "0.475 (floor 0.25)"
+    },
+    {
+      "rule": "stale-article share cap",
+      "passed": true,
+      "detail": "0.00002 (cap 0.01)"
+    },
+    {
+      "rule": "no segment regression",
+      "passed": true,
+      "detail": "worst active +0.0%"
+    }
+  ]
+}

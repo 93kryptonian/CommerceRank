@@ -1,0 +1,25 @@
+# Learning-to-rank (Day 13). One group per customer per fold; label = bought in the target window.
+validation_fold: w01_validation          # early stopping + model selection; the test fold is never loaded here
+train:
+  customer_pct: 20                       # deterministic hash sample of customers per training fold (~12K of ~75K)
+  negative_pct: 15                       # deterministic hash sample of negatives (all positives kept); ranker unweighted; propensity re-weights by 1/0.15
+  seed: 7
+valid_sample:                            # full 200-candidate lists for a customer sample, used for early stopping
+  customer_pct: 15
+  negative_pct: 100
+  seed: 11
+params:
+  n_estimators: 1000
+  learning_rate: 0.05
+  num_leaves: 63
+  min_child_samples: 100
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  lambdarank_truncation_level: 20
+  eval_at: 12
+  early_stopping_rounds: 50
+  seed: 42
+  n_jobs: 8
+  label: label
+include_static_attributes: true          # age / club status snapshot columns (ablated on Day 14)

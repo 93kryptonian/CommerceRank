@@ -1,0 +1,229 @@
+# Data quality contract. Each rule yields `failing` and `total` counts via DuckDB SQL.
+#   ratio = failing / total;  status = fail if ratio > fail_above, warn if ratio > warn_above, else pass.
+#   severity "info" rules never fail — they record known, accepted characteristics.
+# Table placeholders {transactions} {customers} {articles} are bound to raw or processed views.
+
+expectations:
+  tx_start_date: "2018-09-20"
+  tx_end_date: "2020-09-22"
+
+rules:
+  # ---------------------------------------------------------------- transactions
+  - id: tx.not_null
+    table: transactions
+    dimension: completeness
+    description: No nulls in any transaction column.
+    failing: "count(*) FILTER (WHERE t_dat IS NULL OR customer_id IS NULL OR article_id IS NULL OR price IS NULL OR sales_channel_id IS NULL)"
+    fail_above: 0
+
+  - id: tx.price_positive
+    table: transactions
+    dimension: validity
+    description: Price must be strictly positive.
+    failing: "count(*) FILTER (WHERE price <= 0)"
+    fail_above: 0
+
+  - id: tx.price_article_outlier
+    table: transactions
+    dimension: validity
+    action: "Keep rows (real purchases); flag with is_price_outlier for feature engineering, exclude from price-preference features."
+    description: Price outside 0.1x–10x of the article's median price (likely data-entry or heavy-discount anomaly).
+    query: |
+      WITH m AS (SELECT article_id, median(price) AS med FROM {transactions} GROUP BY 1)
+      SELECT count(*) FILTER (WHERE t.price < 0.1 * m.med OR t.price > 10 * m.med) AS failing, count(*) AS total
+      FROM {transactions} t JOIN m USING (article_id)
+    warn_above: 0.001
+    fail_above: 0.01
+
+  - id: tx.sales_channel_domain
+    table: transactions
+    dimension: validity
+    description: sales_channel_id in {1, 2}.
+    failing: "count(*) FILTER (WHERE sales_channel_id NOT IN (1, 2))"
+    fail_above: 0
+
+  - id: tx.date_in_expected_range
+    table: transactions
+    dimension: validity
+    description: Transaction dates within the documented dataset window.
+    failing: "count(*) FILTER (WHERE t_dat < DATE '{tx_start_date}' OR t_dat > DATE '{tx_end_date}')"
+    fail_above: 0
+
+  - id: tx.date_coverage
+    table: transactions
+    dimension: completeness
+    description: Every calendar day in the window has at least one transaction.
+    query: |
+      WITH cal AS (SELECT unnest(generate_series(DATE '{tx_start_date}', DATE '{tx_end_date}', INTERVAL 1 DAY))::DATE AS d)
+      SELECT (SELECT count(*) FROM cal ANTI JOIN (SELECT DISTINCT t_dat AS d FROM {transactions}) USING (d)) AS failing,
+             (SELECT count(*) FROM cal) AS total
+    fail_above: 0
+
+  - id: tx.customer_id_format
+    table: transactions
+    dimension: validity
+    description: customer_id is a 64-char hex hash.
+    failing: "count(*) FILTER (WHERE NOT regexp_full_match(customer_id, '[0-9a-f]{64}'))"
+    fail_above: 0
+
+  - id: tx.article_id_format
+    table: transactions
+    dimension: validity
+    description: article_id is a 10-digit string (leading zeros preserved).
+    failing: "count(*) FILTER (WHERE NOT regexp_full_match(article_id, '[0-9]{10}'))"
+    fail_above: 0
+
+  - id: tx.unknown_customer
+    table: transactions
+    dimension: consistency
+    description: Every transaction references a known customer.
+    failing: "count(*) FILTER (WHERE customer_id NOT IN (SELECT customer_id FROM {customers}))"
+    fail_above: 0
+
+  - id: tx.unknown_article
+    table: transactions
+    dimension: consistency
+    description: Every transaction references a known article.
+    failing: "count(*) FILTER (WHERE article_id NOT IN (SELECT article_id FROM {articles}))"
+    fail_above: 0
+
+  - id: tx.exact_duplicate_rows
+    table: transactions
+    dimension: uniqueness
+    action: "Keep all rows. Day 4 derives quantity = count of identical rows for interaction weighting."
+    description: >-
+      Rows identical on (date, customer, article, price, channel) beyond the first. EXPECTED — the dataset has no
+      quantity column, so multi-unit purchases appear as repeated rows. Kept; warn only if the share drifts.
+    query: |
+      SELECT coalesce(sum(n - 1), 0) AS failing, (SELECT count(*) FROM {transactions}) AS total
+      FROM (SELECT count(*) AS n FROM {transactions}
+            GROUP BY t_dat, customer_id, article_id, price, sales_channel_id HAVING n > 1)
+    warn_above: 0.15
+    severity: info
+
+  - id: tx.bulk_duplicate_groups
+    table: transactions
+    dimension: uniqueness
+    action: "Keep; cap per-row quantity weight (e.g. at 10) when building ALS/popularity signals."
+    description: Identical-row groups with >= 50 rows (possible bulk/reseller or logging artefact).
+    query: |
+      SELECT count(*) FILTER (WHERE n >= 50) AS failing, count(*) AS total
+      FROM (SELECT count(*) AS n FROM {transactions}
+            GROUP BY t_dat, customer_id, article_id, price, sales_channel_id)
+    severity: info
+
+  # ---------------------------------------------------------------- customers
+  - id: cust.id_unique
+    table: customers
+    dimension: uniqueness
+    description: customer_id is unique and non-null.
+    failing: "count(*) - count(DISTINCT customer_id)"
+    fail_above: 0
+
+  - id: cust.age_missing
+    table: customers
+    dimension: completeness
+    action: "Keep customers; impute age as null-aware feature (age_missing flag + median bucket)."
+    description: Share of customers without age.
+    failing: "count(*) FILTER (WHERE age IS NULL)"
+    warn_above: 0.02
+    fail_above: 0.10
+
+  - id: cust.age_range
+    table: customers
+    dimension: validity
+    description: Age within [16, 100] when present.
+    failing: "count(*) FILTER (WHERE age < 16 OR age > 100)"
+    fail_above: 0
+
+  - id: cust.club_status_domain
+    table: customers
+    dimension: validity
+    description: club_member_status in {ACTIVE, PRE-CREATE, LEFT CLUB} or null.
+    failing: "count(*) FILTER (WHERE club_member_status NOT IN ('ACTIVE', 'PRE-CREATE', 'LEFT CLUB'))"
+    fail_above: 0
+
+  - id: cust.news_frequency_canonical
+    table: customers
+    dimension: consistency
+    action: "Normalise case variants ('None' -> 'NONE'); null -> 'UNKNOWN'."
+    description: fashion_news_frequency uses canonical labels {NONE, Regularly, Monthly}; variants like 'None' need normalising.
+    failing: "count(*) FILTER (WHERE fashion_news_frequency NOT IN ('NONE', 'Regularly', 'Monthly'))"
+    warn_above: 0
+    fail_above: 0.001
+
+  - id: cust.flag_encoding
+    table: customers
+    dimension: validity
+    action: "Cast FN / Active to boolean with null = false."
+    description: FN / Active are encoded as 1.0 or null (null = flag not set).
+    failing: "count(*) FILTER (WHERE FN NOT IN (1.0) OR Active NOT IN (1.0))"
+    fail_above: 0
+
+  - id: cust.postal_code_placeholder
+    table: customers
+    dimension: validity
+    action: "Treat the dominant postal code as missing (postal_code_is_placeholder flag); never use postal code as a raw ID feature."
+    description: Share of customers on the single most common postal code (a dominant value indicates a placeholder/default).
+    query: |
+      SELECT max(n) AS failing, sum(n) AS total
+      FROM (SELECT count(*) AS n FROM {customers} GROUP BY postal_code)
+    warn_above: 0.01
+
+  - id: cust.without_transactions
+    table: customers
+    dimension: coverage
+    action: "Route to cold-start fallback (popularity / segment popularity)."
+    description: Customers with no transactions (cold-start users).
+    failing: "count(*) FILTER (WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM {transactions}))"
+    severity: info
+
+  # ---------------------------------------------------------------- articles
+  - id: art.id_unique
+    table: articles
+    dimension: uniqueness
+    description: article_id is unique and non-null.
+    failing: "count(*) - count(DISTINCT article_id)"
+    fail_above: 0
+
+  - id: art.id_format
+    table: articles
+    dimension: validity
+    description: article_id is 10 digits and its first 7 digits equal product_code.
+    failing: "count(*) FILTER (WHERE NOT regexp_full_match(article_id, '[0-9]{10}') OR left(article_id, 7) <> product_code)"
+    fail_above: 0
+
+  - id: art.description_missing
+    table: articles
+    dimension: completeness
+    action: "Fill with empty string for TF-IDF; rely on structured metadata for those articles."
+    description: Articles without detail_desc (affects text-based content similarity).
+    failing: "count(*) FILTER (WHERE detail_desc IS NULL OR trim(detail_desc) = '')"
+    warn_above: 0.01
+    fail_above: 0.05
+
+  - id: art.unknown_category
+    table: articles
+    dimension: completeness
+    action: "Keep as explicit 'Unknown' category; do not drop (articles still sell)."
+    description: Articles with product_type_no = -1 ("Unknown" type/group).
+    failing: "count(*) FILTER (WHERE product_type_no < 0 OR product_group_name = 'Unknown')"
+    warn_above: 0.005
+    fail_above: 0.02
+
+  - id: art.required_categories
+    table: articles
+    dimension: completeness
+    description: Core hierarchy fields present (product_type, product_group, department, index_group, garment_group).
+    failing: >-
+      count(*) FILTER (WHERE product_type_name IS NULL OR product_group_name IS NULL OR department_name IS NULL
+                       OR index_group_name IS NULL OR garment_group_name IS NULL)
+    fail_above: 0
+
+  - id: art.without_transactions
+    table: articles
+    dimension: coverage
+    action: "Keep in catalogue; excluded from candidates until they have signal (cold-start items)."
+    description: Catalogue articles never purchased in the window.
+    failing: "count(*) FILTER (WHERE article_id NOT IN (SELECT DISTINCT article_id FROM {transactions}))"
+    severity: info

@@ -1,0 +1,56 @@
+# mypy errors accepted as pre-existing (file [code] message); regenerate with --update
+src/commercerank/analysis/eda.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any]"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/analysis/plotting.py [attr-defined] Module has no attribute "cycler"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/business/scoring.py [union-attr] Item "float" of "Expr | float" has no attribute "alias"
+src/commercerank/business/simulate.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/config.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/data/fingerprint.py [arg-type] Argument 1 has incompatible type "CustomerFeatureConfig | ProductFeatureConfig"; expected "CustomerFeatureConfig"
+src/commercerank/data/fingerprint.py [arg-type] Argument 1 has incompatible type "CustomerFeatureConfig | ProductFeatureConfig"; expected "ProductFeatureConfig"
+src/commercerank/data/profile.py [arg-type] Argument 2 to "zip" has incompatible type "tuple[Any, ...] | None"; expected "Iterable[Any]"
+src/commercerank/data/quality.py [arg-type] Argument 1 to "bind" has incompatible type "str | None"; expected "str"
+src/commercerank/data/quality.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/data/quality.py [misc] "None" object is not iterable
+src/commercerank/evaluation/compare.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/evaluation/compare.py [arg-type] Argument 1 to "float" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+src/commercerank/evaluation/protocol.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/evaluation/split.py [arg-type] Argument 1 to "first_start" has incompatible type "str"; expected "Literal['train', 'validation', 'test']"
+src/commercerank/evaluation/split.py [arg-type] Argument 1 to "last_end" has incompatible type "str"; expected "Literal['train', 'validation', 'test']"
+src/commercerank/evaluation/split.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/features/customer.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/mlops/gate.py [arg-type] Argument "key" to "min" has incompatible type overloaded function; expected "Callable[[Any], SupportsDunderLT[Any] | SupportsDunderGT[Any]]"
+src/commercerank/mlops/tracking.py [union-attr] Item "None" of "Experiment | None" has no attribute "experiment_id"
+src/commercerank/monitoring/drift.py [arg-type] Argument 1 to "severity" has incompatible type "object"; expected "float"
+src/commercerank/ranking/propensity.py [arg-type] Argument "callbacks" to "train" has incompatible type "list[_LogEvaluationCallback]"; expected "list[Callable[..., Any]] | None"
+src/commercerank/ranking/propensity.py [arg-type] Argument 1 to "append" of "list" has incompatible type "_EarlyStoppingCallback"; expected "_LogEvaluationCallback"
+src/commercerank/ranking/propensity.py [import-untyped] Skipping analyzing "sklearn.isotonic": module is installed, but missing library stubs or py.typed marker
+src/commercerank/ranking/propensity.py [import-untyped] Skipping analyzing "sklearn.metrics": module is installed, but missing library stubs or py.typed marker
+src/commercerank/ranking/registry.py [import-untyped] Library stubs not installed for "yaml"
+src/commercerank/ranking/train.py [arg-type] Argument "callbacks" to "train" has incompatible type "list[_LogEvaluationCallback]"; expected "list[Callable[..., Any]] | None"
+src/commercerank/ranking/train.py [arg-type] Argument 1 to "append" of "list" has incompatible type "_EarlyStoppingCallback"; expected "_LogEvaluationCallback"
+src/commercerank/retrieval/als.py [import-untyped] Library stubs not installed for "scipy"
+src/commercerank/retrieval/als.py [import-untyped] Library stubs not installed for "scipy.sparse"
+src/commercerank/retrieval/als.py [import-untyped] Skipping analyzing "implicit.als": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/als.py [import-untyped] Skipping analyzing "implicit.nearest_neighbours": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/als.py [import-untyped] Skipping analyzing "pyarrow": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/baselines.py [operator] Cannot call function of unknown type
+src/commercerank/retrieval/content.py [import-untyped] Skipping analyzing "pyarrow": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/content.py [import-untyped] Skipping analyzing "sklearn.decomposition": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/content.py [import-untyped] Skipping analyzing "sklearn.feature_extraction.text": module is installed, but missing library stubs or py.typed marker
+src/commercerank/retrieval/content.py [index] Value of type "ndarray[tuple[Any, ...], dtype[Any]] | None" is not indexable
+src/commercerank/retrieval/hybrid.py [arg-type] Argument "window_days" to "popularity_table" has incompatible type "float"; expected "int | None"
+src/commercerank/retrieval/hybrid.py [import-untyped] Skipping analyzing "pyarrow": module is installed, but missing library stubs or py.typed marker
+src/commercerank/serving/store.py [arg-type] Argument "pool" to "Store" has incompatible type "dict[str, object]"; expected "dict[str, ndarray[tuple[Any, ...], dtype[Any]]]"
+src/commercerank/serving/store.py [arg-type] Argument 1 to "int" has incompatible type "int | float | Decimal | date | time | timedelta | str | bytes | ndarray[Any, Any] | list[Any] | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"
+src/commercerank/serving/store.py [operator] Unsupported operand types for < ("int" and "None")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("bytes" and "int")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("date" and "int")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("list[Any]" and "int")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("str" and "int")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("time" and "int")
+src/commercerank/serving/store.py [operator] Unsupported operand types for > ("timedelta" and "int")

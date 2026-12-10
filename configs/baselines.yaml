@@ -1,0 +1,23 @@
+# Popularity baselines (Day 6).
+# Parameters are selected on the *train* folds (baselines have no fitting, so train folds are just extra
+# evaluation weeks) and reported on the *validation* fold. The test fold is never used here.
+k: 12
+select_on_role: train
+# Sprint 1 tuning folds, frozen so baseline results stay comparable after more training folds were added in Sprint 2.
+select_folds: [w02_train, w03_train, w04_train, w05_train]
+report_on_role: validation
+interaction_cap: 10          # min(quantity, cap) as interaction weight
+
+grids:
+  global_all: {}
+  recent:
+    window_days: [3, 7, 14, 28, 56]
+  decay:
+    half_life: [2, 4, 7, 14, 30]
+  category:
+    half_life: [2, 4, 7]
+    profile_days: [90, 365, null]     # null = whole history
+    n_types: [3]
+  repurchase:
+    half_life: [3, 7, 14, 30, 60]
+    fill_half_life: [7]

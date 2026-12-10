@@ -1,0 +1,20 @@
+{
+  "id": "drift",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "Feature drift (training weeks vs validation)",
+  "synthetic": false,
+  "population": "feature distributions, no customer rows",
+  "source": {
+    "path": "reports/drift_report.json",
+    "sha256": "bf5edfe3b8cde0806184c21c4b2e563f7c643f240ab9f85a8f759c5213083044"
+  },
+  "values": {
+    "counts": {
+      "stable": 109,
+      "moderate": 16,
+      "major": 3,
+      "unusual": 5
+    }
+  },
+  "notes": []
+}

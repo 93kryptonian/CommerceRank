@@ -1,0 +1,103 @@
+{
+  "model_version": "persona-rule-v1",
+  "snapshot": "w01_validation catalogue and aggregate popularity (as of 2020-09-08)",
+  "cutoff": "2020-09-08",
+  "key_scheme": "demo-opaque",
+  "recommendation_kind": "illustrative",
+  "demo": true,
+  "synthetic_personas": true,
+  "demo_ids": [
+    "demo-01",
+    "demo-02",
+    "demo-03",
+    "demo-04",
+    "demo-05",
+    "demo-06",
+    "demo-07",
+    "demo-08",
+    "demo-new"
+  ],
+  "demo_profiles": {
+    "demo-01": {
+      "name": "Everyday womenswear",
+      "description": "Basics and tops in neutral colours",
+      "label": "Everyday womenswear (synthetic persona)"
+    },
+    "demo-02": {
+      "name": "Young trend shopper",
+      "description": "Divided dresses, tops and denim",
+      "label": "Young trend shopper (synthetic persona)"
+    },
+    "demo-03": {
+      "name": "Menswear essentials",
+      "description": "Tops, trousers and socks",
+      "label": "Menswear essentials (synthetic persona)"
+    },
+    "demo-04": {
+      "name": "Sport and active",
+      "description": "Training wear and sports accessories",
+      "label": "Sport and active (synthetic persona)"
+    },
+    "demo-05": {
+      "name": "Parent of young children",
+      "description": "Baby and kids clothing",
+      "label": "Parent of young children (synthetic persona)"
+    },
+    "demo-06": {
+      "name": "Accessories collector",
+      "description": "Bags, jewellery and hair accessories",
+      "label": "Accessories collector (synthetic persona)"
+    },
+    "demo-07": {
+      "name": "Swim and summer",
+      "description": "Swimwear and light summer pieces",
+      "label": "Swim and summer (synthetic persona)"
+    },
+    "demo-08": {
+      "name": "Lingerie and nightwear",
+      "description": "Underwear, nightwear and tights",
+      "label": "Lingerie and nightwear (synthetic persona)"
+    },
+    "demo-new": {
+      "name": "New visitor",
+      "description": "No history: the labelled popularity fallback (aggregate, in stock)",
+      "label": "New visitor (popularity fallback)"
+    }
+  },
+  "population": {
+    "demo_identities": 8,
+    "synthetic_personas": true,
+    "disclosure": "The 8 demo personas are synthetic (hand-written taste profiles, not customers), and their lists are illustrative: a documented rule over the product catalogue and aggregate popularity, not predictions of the trained model. Measured model results are in the technical view."
+  },
+  "rule": {
+    "version": "persona-rule-v1",
+    "config": "configs/demo_personas.yaml",
+    "config_sha256": "e278ccf4e5254177738c303564d7327ef29ec9d677b23d7029ac191fc3c9e01c",
+    "min_buyers_28d": 20,
+    "inputs": [
+      "article catalogue (product metadata)",
+      "product-level 28-day sales counts of w01_validation, articles with >= 20 distinct buyers",
+      "synthetic business table (base scenario)"
+    ],
+    "model_prediction": false
+  },
+  "measured_model_elsewhere": "`none` s42 (G2 production candidate, 122 point-in-time features; not promoted)",
+  "reference_margin": 0.01333,
+  "pool_size": 60,
+  "customers": 8,
+  "pool_rows": 480,
+  "products": 510,
+  "fallback_articles": 50,
+  "synthetic_business_fields": true,
+  "default_policy": {
+    "strategy": "balanced",
+    "margin_weight": 0.5,
+    "exclude_out_of_stock": true
+  },
+  "built_at": "2026-12-04T04:33:38",
+  "files": {
+    "fallback.parquet": "0b37f2e0259dbe32",
+    "pool.parquet": "99f1c023d637e8a7",
+    "products.parquet": "b02641cf4860bc6e"
+  }
+}

@@ -1,0 +1,28 @@
+# Evaluation gate (Day 24): a challenger replaces the champion only if every rule passes.
+# Thresholds are proposals chosen for this project, not tuned values; the coverage floor needs product-owner confirmation.
+model: LambdaMART                 # key of the evaluated model in the evaluation report
+allowed_folds: [w01_validation]   # the test fold is reserved for the final report; a report on any other fold is rejected
+max_map_drop: 0.0005              # challenger MAP@12 may not be more than this below the champion (absolute)
+require_ci_overlap: true          # ...and its 95% interval upper bound must reach the champion's point estimate
+must_beat_baseline: true          # point MAP@12 above every non-model method in the same report
+max_recall200_drop: 0.01          # retrieval ceiling guard (absolute)
+min_catalog_coverage: 0.25        # share of the active catalogue the lists may reach (proposed)
+max_stale_slot_share: 0.01
+max_segment_relative_drop: 0.15   # no customer segment may lose more than 15% relative MAP@12
+
+# P0-5 paired gate (used only with per-customer evidence; the unpaired rules above are unchanged and still read by the legacy path).
+# max_map_drop above is the approved non-inferiority bound of the paired overall test; max_segment_relative_drop becomes an absolute
+# per-segment bound (relative drop x the champion's segment MAP). Decision from the 95% CI only: PASS if the lower bound is above
+# -bound, FAIL if the upper bound is below -bound, INCONCLUSIVE otherwise (crossing, touching, borderline, too few customers).
+# Owner-approved 2026-12-03: 5,000 overall, 500 per segment, coverage 0.90, cold start non-blocking unless confidently worse.
+paired:
+  n_boot: 10000
+  rerun_boot: 100000                    # one escalation when a CI bound is within 3 Monte-Carlo errors of the bound (as in P0-1)
+  level: 0.95
+  seed: 0
+  min_customers_per_comparison: 5000    # overall: fewer paired customers give no verdict (INCONCLUSIVE)
+  min_customers_per_segment: 500        # a segment with fewer paired customers gets no verdict (INCONCLUSIVE)
+  descriptive_segments: [cold_start]    # non-blocking when inconclusive or passing; BLOCKING only when confidently worse (FAIL). Always reported.
+  min_relative_topk_coverage: 0.90      # INITIAL ENGINEERING GUARDRAIL, not an empirically validated business requirement: distinct top-12 articles vs the champion on the same customers
+  top_k: 12
+  expected_candidates: 200              # every expected customer must have at least this many distinct scored candidates

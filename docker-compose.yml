@@ -1,0 +1,56 @@
+# Local run of the full journey: browser -> ui (Streamlit, client mode) -> api (FastAPI, demo mode) -> demo store.
+#   cp deploy/env.example .env    # then fill COMMERCERANK_API_KEY with a random value (never commit .env)
+#   docker compose up --build    ->   http://127.0.0.1:8501
+# Only the UI port is published (on 127.0.0.1). The API sits on an internal network without internet access and is reached
+# by the UI only. Both containers: read-only root filesystem, all capabilities dropped, no-new-privileges, non-root user.
+# Full mode on the HMAC store (developer check, not part of the public journey): docker-compose.full.yml.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-local}
+    image: commercerank-api:${GIT_SHA:-local}
+    environment:
+      COMMERCERANK_MODE: demo
+      COMMERCERANK_API_KEY: ${COMMERCERANK_API_KEY:?set COMMERCERANK_API_KEY in .env (see deploy/env.example)}
+    expose:
+      - "8000"
+    networks: [backend]
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-local}
+    image: commercerank-ui:${GIT_SHA:-local}
+    environment:
+      COMMERCERANK_API_URL: http://api:8000
+      COMMERCERANK_API_KEY: ${COMMERCERANK_API_KEY:?set COMMERCERANK_API_KEY in .env (see deploy/env.example)}
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [backend, frontend]
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  backend:
+    internal: true   # no route to the internet and no published ports
+  frontend: {}

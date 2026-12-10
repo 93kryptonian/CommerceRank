@@ -1,0 +1,17 @@
+# CommerceRank base configuration
+project: commercerank
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  features_dir: data/features
+  artifacts_dir: artifacts
+  reports_dir: reports
+
+duckdb:
+  # Engineering budget from the plan: ~10 GB for data processing on a 32 GB machine.
+  memory_limit: 10GB
+  threads: 8
+  temp_directory: data/interim/duckdb_tmp

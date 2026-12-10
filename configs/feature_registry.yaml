@@ -1,0 +1,148 @@
+# Feature registry (P0-1). Every model feature is EXACTLY ONE of: point_in_time | snapshot.
+#
+# point_in_time: computed from data up to the fold cutoff (candidate files, c_* and p_* tables, pair features).
+# snapshot:      read from the single, untimestamped end-of-data `customers` table (age, club status, ...).
+#
+# This file declares provenance; tests (tests/unit/test_feature_registry.py) check that it covers feature_names() exactly
+# and that a configuration declared point_in_time contains no snapshot feature. It does NOT prove temporal validity:
+# a point_in_time label is the feature-generation code's documented contract, verified separately by the cutoff
+# tamper tests in tests/unit/test_ranking_dataset.py. A new feature must be added here explicitly or the tests fail.
+registry_version: "1.0"
+
+features:
+  - {name: final_rank, class: point_in_time, group: candidate_provenance}
+  - {name: rrf_score, class: point_in_time, group: candidate_provenance}
+  - {name: src_mask, class: point_in_time, group: candidate_provenance}
+  - {name: n_sources, class: point_in_time, group: candidate_provenance}
+  - {name: rep_rank, class: point_in_time, group: candidate_provenance}
+  - {name: rep_score, class: point_in_time, group: candidate_provenance}
+  - {name: als_rank, class: point_in_time, group: candidate_provenance}
+  - {name: als_score, class: point_in_time, group: candidate_provenance}
+  - {name: content_rank, class: point_in_time, group: candidate_provenance}
+  - {name: content_score, class: point_in_time, group: candidate_provenance}
+  - {name: pop_rank, class: point_in_time, group: candidate_provenance}
+  - {name: pop_score, class: point_in_time, group: candidate_provenance}
+  - {name: als_affinity, class: point_in_time, group: candidate_provenance}
+  - {name: c_n_items, class: point_in_time, group: customer_history}
+  - {name: c_n_items_capped, class: point_in_time, group: customer_history}
+  - {name: c_n_baskets, class: point_in_time, group: customer_history}
+  - {name: c_n_articles, class: point_in_time, group: customer_history}
+  - {name: c_days_since_last, class: point_in_time, group: customer_history}
+  - {name: c_tenure_days, class: point_in_time, group: customer_history}
+  - {name: c_baskets_per_30d, class: point_in_time, group: customer_history}
+  - {name: c_avg_gap_days, class: point_in_time, group: customer_history}
+  - {name: c_avg_basket_size, class: point_in_time, group: customer_history}
+  - {name: c_avg_basket_value, class: point_in_time, group: customer_history}
+  - {name: c_items_7d, class: point_in_time, group: customer_history}
+  - {name: c_baskets_7d, class: point_in_time, group: customer_history}
+  - {name: c_spend_7d, class: point_in_time, group: customer_history}
+  - {name: c_items_28d, class: point_in_time, group: customer_history}
+  - {name: c_baskets_28d, class: point_in_time, group: customer_history}
+  - {name: c_spend_28d, class: point_in_time, group: customer_history}
+  - {name: c_items_84d, class: point_in_time, group: customer_history}
+  - {name: c_baskets_84d, class: point_in_time, group: customer_history}
+  - {name: c_spend_84d, class: point_in_time, group: customer_history}
+  - {name: c_total_spend, class: point_in_time, group: customer_history}
+  - {name: c_avg_price, class: point_in_time, group: customer_history}
+  - {name: c_price_rel_article, class: point_in_time, group: customer_history}
+  - {name: c_share_channel2, class: point_in_time, group: customer_history}
+  - {name: c_share_ig_ladieswear, class: point_in_time, group: customer_history}
+  - {name: c_share_ig_divided, class: point_in_time, group: customer_history}
+  - {name: c_share_ig_menswear, class: point_in_time, group: customer_history}
+  - {name: c_share_ig_sport, class: point_in_time, group: customer_history}
+  - {name: c_share_ig_baby_children, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_upper_body, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_lower_body, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_full_body, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_accessories, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_underwear, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_shoes, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_swimwear, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_socks_tights, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_nightwear, class: point_in_time, group: customer_history}
+  - {name: c_share_pg_other, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_ig_ladieswear, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_ig_divided, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_ig_menswear, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_ig_sport, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_ig_baby_children, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_upper_body, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_lower_body, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_full_body, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_accessories, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_underwear, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_shoes, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_swimwear, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_socks_tights, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_nightwear, class: point_in_time, group: customer_history}
+  - {name: c_r84_share_pg_other, class: point_in_time, group: customer_history}
+  - {name: c_n_product_types, class: point_in_time, group: customer_history}
+  - {name: c_top_product_type_no, class: point_in_time, group: customer_history}
+  - {name: c_top_product_type_share, class: point_in_time, group: customer_history}
+  - {name: c_pg_entropy, class: point_in_time, group: customer_history}
+  - {name: p_product_type_no, class: point_in_time, group: product}
+  - {name: p_department_no, class: point_in_time, group: product}
+  - {name: p_index_group_no, class: point_in_time, group: product}
+  - {name: p_section_no, class: point_in_time, group: product}
+  - {name: p_garment_group_no, class: point_in_time, group: product}
+  - {name: p_colour_group_code, class: point_in_time, group: product}
+  - {name: p_perceived_colour_master_id, class: point_in_time, group: product}
+  - {name: p_graphical_appearance_no, class: point_in_time, group: product}
+  - {name: p_is_unknown_category, class: point_in_time, group: product}
+  - {name: p_n_sales_total, class: point_in_time, group: product}
+  - {name: p_n_buyers_total, class: point_in_time, group: product}
+  - {name: p_sales_7d, class: point_in_time, group: product}
+  - {name: p_buyers_7d, class: point_in_time, group: product}
+  - {name: p_sales_28d, class: point_in_time, group: product}
+  - {name: p_buyers_28d, class: point_in_time, group: product}
+  - {name: p_sales_84d, class: point_in_time, group: product}
+  - {name: p_buyers_84d, class: point_in_time, group: product}
+  - {name: p_pop_decay_hl7, class: point_in_time, group: product}
+  - {name: p_pop_rank_7d, class: point_in_time, group: product}
+  - {name: p_pop_rank_28d, class: point_in_time, group: product}
+  - {name: p_pop_rank_in_type_28d, class: point_in_time, group: product}
+  - {name: p_pop_share_7d, class: point_in_time, group: product}
+  - {name: p_pop_share_28d, class: point_in_time, group: product}
+  - {name: p_momentum_7d_vs_28d, class: point_in_time, group: product}
+  - {name: p_type_share_28d, class: point_in_time, group: product}
+  - {name: p_dept_share_28d, class: point_in_time, group: product}
+  - {name: p_article_share_in_type_28d, class: point_in_time, group: product}
+  - {name: p_product_sales_28d, class: point_in_time, group: product}
+  - {name: p_product_n_variants, class: point_in_time, group: product}
+  - {name: p_median_price, class: point_in_time, group: product}
+  - {name: p_avg_price, class: point_in_time, group: product}
+  - {name: p_avg_price_28d, class: point_in_time, group: product}
+  - {name: p_price_ratio_28d_vs_median, class: point_in_time, group: product}
+  - {name: p_price_pctile_in_type, class: point_in_time, group: product}
+  - {name: p_days_since_first_sale, class: point_in_time, group: product}
+  - {name: p_days_since_last_sale, class: point_in_time, group: product}
+  - {name: p_first_sale_near_data_start, class: point_in_time, group: product}
+  - {name: p_n_sale_days, class: point_in_time, group: product}
+  - {name: p_sales_per_sale_day, class: point_in_time, group: product}
+  - {name: p_repeat_buyer_share, class: point_in_time, group: product}
+  - {name: p_share_channel2, class: point_in_time, group: product}
+  - {name: n_prev_days_article, class: point_in_time, group: customer_article_pair}
+  - {name: prev_qty_article, class: point_in_time, group: customer_article_pair}
+  - {name: days_since_last_article, class: point_in_time, group: customer_article_pair}
+  - {name: n_prev_days_product, class: point_in_time, group: customer_article_pair}
+  - {name: days_since_last_product, class: point_in_time, group: customer_article_pair}
+  - {name: cust_share_type, class: point_in_time, group: customer_article_pair}
+  - {name: cust_share_dept, class: point_in_time, group: customer_article_pair}
+  - {name: cust_share_colour, class: point_in_time, group: customer_article_pair}
+  - {name: cust_share_group, class: point_in_time, group: customer_article_pair}
+  - {name: cust_share_type_84d, class: point_in_time, group: customer_article_pair}
+  - {name: price_vs_cust_avg, class: point_in_time, group: customer_article_pair}
+  - {name: s_age, class: snapshot, group: snapshot}
+  - {name: s_age_missing, class: snapshot, group: snapshot}
+  - {name: s_club, class: snapshot, group: snapshot}
+  - {name: s_news, class: snapshot, group: snapshot}
+  - {name: s_fn, class: snapshot, group: snapshot}
+  - {name: s_active, class: snapshot, group: snapshot}
+
+# Variants of the P0-1 attribution experiment. `snapshot_features` are the snapshot columns the variant keeps;
+# every other snapshot column is removed. Feature order is always the order of feature_names() (stable).
+variants:
+  v1-full:  {declared: with_snapshot,  expected_count: 128, snapshot_features: [s_age, s_age_missing, s_club, s_news, s_fn, s_active]}
+  age-only: {declared: with_snapshot,  expected_count: 124, snapshot_features: [s_age, s_age_missing]}
+  no-age:   {declared: with_snapshot,  expected_count: 126, snapshot_features: [s_club, s_news, s_fn, s_active]}
+  none:     {declared: point_in_time,  expected_count: 122, snapshot_features: []}   # must equal the saved v2 feature list

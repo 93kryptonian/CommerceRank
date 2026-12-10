@@ -1,0 +1,57 @@
+# ALS tuning plan (Day 10). Stages run one after another; each stage varies one factor at a time around the best
+# config of the previous stage. Selection metric: mean Recall@200 on NEW-to-customer label pairs (variant below),
+# averaged over the tuning folds. Validation fold is touched only by the final report; the test fold never.
+tuning_folds: [w02_train, w03_train]
+report_fold: w01_validation
+workers: 5                      # ALS on the ARM64 wheel is single-threaded -> one process per fit (~3.7 GB each)
+select_variant: {n: 200, active_days: 28, filter_liked: true}
+select_metric_k: 200
+
+base:                           # starting point of stage A
+  factors: 64
+  regularization: 0.01
+  iterations: 12
+  alpha: 10.0
+  weighting: capped
+  history_days: null
+  half_life_days: null
+
+stage_a:                        # data representation
+  - {weighting: binary}
+  - {weighting: log}
+  - {weighting: bm25}
+  - {history_days: 365}
+  - {history_days: 180}
+  - {history_days: 90}
+  - {history_days: 56}
+  - {half_life_days: 60}
+  - {half_life_days: 30}
+  - {half_life_days: 14}
+  - {half_life_days: 7}          # added after stage A showed the optimum at the edge of the first grid (14)
+  - {half_life_days: 4}
+  - {history_days: 90, half_life_days: 30}
+
+stage_b:                        # capacity / regularisation / confidence / convergence, and weighting re-tested on top of the decay
+  - {weighting: bm25}
+  - {weighting: binary}
+  - {weighting: log}
+  - {factors: 32}
+  - {factors: 128}
+  - {regularization: 0.1}
+  - {regularization: 1.0}
+  - {alpha: 3.0}
+  - {alpha: 40.0}
+  - {iterations: 6}
+  - {iterations: 24}
+
+stage_c:                        # retrieval depth and candidate filtering (no refit differences, same model)
+  variants:
+    - {n: 400, active_days: 28, filter_liked: true}
+    - {n: 400, active_days: 84, filter_liked: true}
+    - {n: 400, active_days: null, filter_liked: true}
+    - {n: 400, active_days: 28, filter_liked: false}
+  ks: [12, 50, 100, 200, 400]
+
+final:                          # hybrid preview on the validation fold: own articles -> X ALS items -> popularity
+  als_quotas: [0, 25, 50, 100, 200]
+  list_length: 200

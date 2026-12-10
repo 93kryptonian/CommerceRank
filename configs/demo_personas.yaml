@@ -1,0 +1,71 @@
+# Synthetic demo personas for the public demo (owner decision D-C, 2026-12-04: fully synthetic personas, no real-customer pools).
+#
+# A persona is hand-written here: a name, a short description and taste weights. It is NOT derived from any customer record.
+# Its list is ILLUSTRATIVE: a transparent rule (scripts/build_demo_bundle.py), not a prediction of the trained ranker:
+#
+#   rule score = index_group weight x product_group weight x (1 + colour_bonus if the colour is preferred)
+#                x log(1 + sales_28d) / log(1 + max sales_28d)          then divided by the persona's maximum (range 0-1)
+#
+# Inputs: the article catalogue (product metadata) and product-level 28-day sales counts as of the w01 cutoff, restricted to
+# articles bought by at least `min_buyers_28d` (20) distinct customers in those 28 days (an aggregate threshold, so no count
+# describes one person; 20 rather than 50 so the children's persona can fill its 60-row pool).
+# Synthetic margin, stock and promotion then re-rank the list in the API exactly as for the model store.
+rule_version: "persona-rule-v1"
+min_buyers_28d: 20
+colour_bonus: 0.5
+max_variants_per_product: 2
+
+personas:
+  demo-01:
+    name: "Everyday womenswear"
+    description: "Basics and tops in neutral colours"
+    index_group: {Ladieswear: 1.0, Divided: 0.3}
+    product_group: {Garment Upper body: 1.0, Garment Lower body: 0.7, Underwear: 0.3}
+    colours: [Black, White, Beige, Light Beige]
+  demo-02:
+    name: "Young trend shopper"
+    description: "Divided dresses, tops and denim"
+    index_group: {Divided: 1.0, Ladieswear: 0.3}
+    product_group: {Garment Full body: 1.0, Garment Upper body: 0.8, Garment Lower body: 0.6}
+    colours: [Light Pink, Dark Blue, Black]
+  demo-03:
+    name: "Menswear essentials"
+    description: "Tops, trousers and socks"
+    index_group: {Menswear: 1.0}
+    product_group: {Garment Upper body: 1.0, Garment Lower body: 0.8, Socks & Tights: 0.4}
+    colours: [Black, Dark Blue, Grey, Dark Grey]
+  demo-04:
+    name: "Sport and active"
+    description: "Training wear and sports accessories"
+    index_group: {Sport: 1.0, Menswear: 0.2, Ladieswear: 0.2}
+    product_group: {Garment Upper body: 1.0, Garment Lower body: 1.0, Underwear: 0.5, Accessories: 0.3}
+    colours: [Black, Dark Grey]
+  demo-05:
+    name: "Parent of young children"
+    description: "Baby and kids clothing"
+    index_group: {Baby/Children: 1.0}
+    product_group: {Garment Full body: 1.0, Garment Upper body: 0.8, Garment Lower body: 0.6, Socks & Tights: 0.4}
+    colours: [White, Light Blue, Light Pink, Yellow]
+  demo-06:
+    name: "Accessories collector"
+    description: "Bags, jewellery and hair accessories"
+    index_group: {Ladieswear: 1.0, Divided: 0.8}
+    product_group: {Accessories: 1.0, Shoes: 0.3}
+    colours: [Gold, Silver, Black]
+  demo-07:
+    name: "Swim and summer"
+    description: "Swimwear and light summer pieces"
+    index_group: {Ladieswear: 1.0, Divided: 0.6}
+    product_group: {Swimwear: 1.0, Garment Full body: 0.4}
+    colours: [Black, White, Dark Blue]
+  demo-08:
+    name: "Lingerie and nightwear"
+    description: "Underwear, nightwear and tights"
+    index_group: {Ladieswear: 1.0}
+    product_group: {Underwear: 1.0, Nightwear: 0.8, Socks & Tights: 0.5}
+    colours: [Black, Beige, Light Pink]
+
+new_visitor:
+  id: demo-new
+  name: "New visitor"
+  description: "No history: the labelled popularity fallback (aggregate, in stock)"

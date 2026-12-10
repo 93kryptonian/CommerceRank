@@ -1,0 +1,42 @@
+# Retrieval settings (ALS: run_als.py, content: run_content.py, hybrid: run_hybrid.py).
+als:
+  factors: 32
+  regularization: 0.01
+  iterations: 12
+  alpha: 10.0
+  weighting: capped
+  history_days: null
+  half_life_days: 7
+  quantity_cap: 10
+  seed: 0
+content:
+  w_product: 3.0
+  w_type: 3.0
+  w_group: 1.0
+  w_garment: 1.5
+  w_index: 0.5
+  w_section: 0.5
+  w_colour: 1.0
+  w_colour_master: 0.5
+  w_appearance: 0.5
+  w_text: 5.0
+  top_k: 60
+  candidate_days: 14
+  profile_days: 720
+  profile_items: 40
+  half_life_days: 30.0
+  quantity_cap: 10
+hybrid:
+  method: quota
+  list_length: 200
+  rrf_k: 60
+  weights:
+    repurchase: 1.0
+    als: 1.0
+    content: 1.0
+    popularity: 1.0
+  quotas:
+    repurchase: 50
+    als: 25
+    content: 25
+    popularity: 100

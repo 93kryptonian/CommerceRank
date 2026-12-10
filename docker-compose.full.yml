@@ -1,0 +1,26 @@
+# Developer check of FULL mode on the HMAC-keyed store: the API image serves artifacts/serving_hmac_none.
+#   COMMERCERANK_ID_KEY=... COMMERCERANK_API_KEY=... docker compose -f docker-compose.full.yml up --build
+# The store is mounted read-only, never baked into an image. The API port is published on 127.0.0.1 only. Callers send the
+# 64-character customer id; responses and logs carry only a keyed reference. Not for public deployment (membership signal
+# for unknown ids stays open until P1-9).
+services:
+  api-full:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: commercerank-api:${GIT_SHA:-local}
+    environment:
+      COMMERCERANK_MODE: full
+      COMMERCERANK_ARTIFACTS: /app/store
+      COMMERCERANK_ID_KEY: ${COMMERCERANK_ID_KEY:?set COMMERCERANK_ID_KEY (the secret the store was built with)}
+      COMMERCERANK_API_KEY: ${COMMERCERANK_API_KEY:?set COMMERCERANK_API_KEY}
+    volumes:
+      - ./artifacts/serving_hmac_none:/app/store:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

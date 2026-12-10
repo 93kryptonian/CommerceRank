@@ -1,0 +1,26 @@
+# Hybrid candidate generation (Day 12). Fusion chosen on the tuning folds by mean Recall@200 (standard labels);
+# reported on validation; the test fold is never built here. Candidates are then written for every non-test fold.
+tuning_folds: [w02_train, w03_train]
+report_fold: w01_validation
+list_length: 200
+workers_tuning: 2
+workers_build: 2              # measured peak ~10 GB per fold job (sources, ALS factors, DuckDB tables): 2 fit in 32 GB, 4 do not
+
+grid:
+  quota:                      # [repurchase, als, content, popularity] guaranteed slots; the rest is filled by RRF
+    - [50, 50, 40, 40]
+    - [100, 50, 25, 25]
+    - [30, 70, 50, 50]
+    - [50, 100, 25, 25]
+    - [50, 25, 25, 100]
+    - [25, 75, 75, 25]
+    - [50, 50, 0, 50]         # ablation: no content
+    - [50, 0, 50, 50]         # ablation: no ALS
+    - [50, 50, 50, 0]         # ablation: no popularity
+    - [200, 0, 0, 0]          # own history first, everything else by RRF
+  rrf:                        # source weights [repurchase, als, content, popularity]
+    - [1, 1, 1, 1]
+    - [2, 1, 1, 1]
+    - [1, 1, 1, 0.5]
+    - [2, 1, 0.5, 0.5]
+rrf_k: 60

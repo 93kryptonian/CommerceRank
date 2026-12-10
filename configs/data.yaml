@@ -1,0 +1,28 @@
+raw_files:
+  transactions: transactions_train.csv
+  customers: customers.csv
+  articles: articles.csv
+
+# Layer 1 — typed 1:1 copy of raw CSVs (Day 1). Input to quality checks, profiling, EDA.
+interim:
+  transactions_dir: transactions        # hive-partitioned by year/month
+  customers_file: customers.parquet
+  articles_file: articles.parquet
+
+# Layer 2 — cleaned, integer-keyed, model-ready (Day 4).
+processed:
+  transactions_dir: transactions        # line level: 1 row = 1 item, hive year/month
+  interactions_dir: interactions        # (day, customer, article) with quantity, hive year/month
+  customers_file: customers.parquet
+  articles_file: articles.parquet
+
+parquet:
+  compression: zstd
+  row_group_size: 1000000
+
+# Handling policies decided in the Day 2 data quality report.
+preprocessing:
+  postal_placeholder_min_share: 0.01    # a single postal code above this share of customers = placeholder
+  price_outlier_low: 0.1                # price < low * article median -> is_price_outlier
+  price_outlier_high: 10.0              # price > high * article median -> is_price_outlier
+  quantity_weight_cap: 10               # cap used when quantity becomes an interaction weight (ALS/popularity)

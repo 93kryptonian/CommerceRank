@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Data & artifacts (never commit datasets or models)
+data/raw/*
+data/interim/*
+data/processed/*
+data/features/*
+artifacts/*
+!data/**/.gitkeep
+!artifacts/.gitkeep
+*.duckdb
+*.duckdb.wal
+mlruns/
+
+# Pipeline outputs and evaluation reports: regenerated locally by the pipeline, not published
+reports/*
+!reports/.gitkeep
+# Published evaluation evidence (aggregate metrics and decisions only, no per-customer content)
+!reports/gate_report.json
+!reports/gate_report_paired.json
+!reports/test_week_evaluation.json
+
+# Documentation: only the curated public documents are published (whitelist); working documents stay local
+docs/*
+!docs/architecture.md
+!docs/technical-overview.md
+!docs/model-evaluation.md
+!docs/api-reference.md
+!docs/deployment.md
+!docs/assets/
+notebooks/
+internal_docs/
+PROJECT_OPERATING_AGREEMENT.md
+
+# Secrets / OS
+.env
+.env.*
+.DS_Store
+*.log
+
+# Rendered deployment files (contain account ids)
+deploy/aws/.*.rendered.*
+
+# deploy_demo/ is tracked: the demo store holds synthetic personas only and analytics/ holds aggregate extracts.
+
+# Local tool and editor instructions: kept on the owner's machine, not published
+CLAUDE.md
+.claude/

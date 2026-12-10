@@ -1,0 +1,72 @@
+# Temporal evaluation design (Day 5).
+#
+# A fold simulates "today = cutoff": everything up to and including `cutoff` is observable;
+# labels are the articles each customer buys in the next `target_window_days` days.
+# target_week 0 = the final 7 days of data (2020-09-16 .. 2020-09-22, Wed..Tue).
+#
+# Roles
+#   train       -> learning-to-rank training labels (Sprint 2)
+#   validation  -> model / hyper-parameter selection, baseline comparison
+#   test        -> touched once, for the final report (Day 28 model card)
+#
+# Hard rule: no fold may use data after its own cutoff for features or candidates,
+# and every train target window must end before the validation window starts, which
+# must end before the test window starts.
+#
+# The `protocol:` block at the end (P0-4) splits the validation week into a selection and a reporting
+# population. Read docs/model-evaluation.md before using it.
+
+split:
+  reference_date: auto            # "auto" = last transaction date in processed data
+  target_window_days: 7
+  folds:
+    - {target_week: 0, role: test}
+    - {target_week: 1, role: validation}
+    - {target_week: 2, role: train}
+    - {target_week: 3, role: train}
+    - {target_week: 4, role: train}
+    - {target_week: 5, role: train}
+    # Sprint 2 (Day 8): more training weeks so the ranker does not overfit four similar Aug-Sep weeks.
+    - {target_week: 6, role: train}     # 2020-08-05 .. 08-11   summer sale period
+    - {target_week: 7, role: train}     # 2020-07-29 .. 08-04
+    - {target_week: 8, role: train}     # 2020-07-22 .. 07-28
+    - {target_week: 9, role: train}     # 2020-07-15 .. 07-21
+    - {target_week: 52, role: train}    # 2019-09-18 .. 09-24   same season one year earlier
+    - {target_week: 53, role: train}    # 2019-09-11 .. 09-17
+    - {target_week: 54, role: train}    # 2019-09-04 .. 09-10
+    - {target_week: 55, role: train}    # 2019-08-28 .. 09-03
+
+  # Customer history segments for segmented evaluation (computed from data <= cutoff only).
+  segments:
+    active_days: 28               # last purchase within 4 weeks of cutoff
+    recent_days: 84               # within 12 weeks
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Evaluation protocol (P0-4, pre-registered 2026-12-02; enforced by src/commercerank/evaluation/protocol.py).
+#
+# RETROSPECTIVE GOVERNANCE, NOT A HOLDOUT. w01 was already used for early stopping (on both halves), for the margin
+# weight, for the v1/v2 decision and for every published number. The split below controls what *later* work may do; it
+# cannot restore independence that was spent. The test week (w00) is spent and is never used again.
+protocol:
+  version: "1.0"
+  governance: retrospective
+  fold: w01_validation
+  # customer-index parity (hash-ordered): customer_idx is dense and ordered by the hashed customer_id.
+  selection_parity: 0      # even customer_idx: early stopping, model / hyper-parameter selection, calibrator fitting
+  reporting_parity: 1      # odd customer_idx: every reported metric
+  seeds: [42, 43, 44]      # one training run per seed for every ranker change; report the mean and the spread
+  spent_folds: [w00_test]  # scored once on a 25% sample on 2026-11-27: never tune, select, score or evaluate on it
+  rolling_origin:          # optional, for major champion decisions only; NOT used by Phase 1
+    enabled: false
+    weeks: [w01_validation, w02_train, w03_train]
+    note: not run in Phase 1 (owner decision C12); its absence is a documented limitation
+  bootstrap:               # pre-registered for the P0-5 gate; not consumed by P0-4 code (evaluation.stats.N_BOOT is 1000)
+    resamples_decision: 10000
+    resamples_borderline_rerun: 100000
+    seed: 0
+    ci_level: 0.95
+    borderline_mc_error_multiple: 3.0
+  expected:                # the real w01 evaluation population; a mismatch means the customer index changed
+    source: data/features/splits/w01_validation/target_customers.parquet
+    selection: {customers: 35954, digest: da5ea0f1c84081b0}
+    reporting: {customers: 36065, digest: 796fca79824464ad}

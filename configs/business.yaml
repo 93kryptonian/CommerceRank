@@ -1,0 +1,86 @@
+# Business simulation (Day 15). EVERYTHING HERE IS SYNTHETIC: the H&M dataset has no cost, margin, stock or promotion
+# data. The values below are plausible assumptions for a fashion retailer, chosen so that commercial re-ranking can be
+# studied under several scenarios. They are used ONLY for Sprint 3 re-ranking experiments, never to train the relevance
+# model, and never derived from information after a fold's cutoff (inputs are the point-in-time product features).
+#
+# Price is a scaled value (not a currency), so cost and margin are in the same scaled units.
+
+seed: 20260101                  # drives every pseudo-random draw (hash based, so independent of row order)
+
+margin:                         # gross margin rate = (selling price - unit cost) / selling price, before promotions
+  by_product_group:             # fashion retail gross margins are typically 50-60%; accessories and basics skew higher
+    Garment Upper body: 0.55
+    Garment Lower body: 0.52
+    Garment Full body: 0.55
+    Accessories: 0.62
+    Underwear: 0.58
+    Shoes: 0.50
+    Swimwear: 0.55
+    Socks & Tights: 0.60
+    Nightwear: 0.56
+  default: 0.55                 # product groups not listed above
+  by_index_group_adjustment:    # added to the product-group rate
+    Ladieswear: 0.0
+    Divided: 0.01
+    Menswear: 0.0
+    Sport: -0.02
+    Baby/Children: -0.03
+  noise_halfwidth: 0.08         # triangular noise on [-hw, +hw] per article (sd ~ 0.033)
+  min_rate: 0.20
+  max_rate: 0.75
+
+promotion:
+  observed_discount_threshold: 0.15   # an article sold at least 15% below its usual price in the last 28 days is "on promotion"
+  observed_depth_min: 0.10
+  observed_depth_max: 0.50
+  campaign_depth_min: 0.15            # depth of simulated campaign promotions
+  campaign_depth_max: 0.35
+  min_margin_rate_after_discount: 0.05
+
+inventory:
+  slow_mover_oos_multiplier: 3.0      # no sale in the last 28 days -> likelier to be out of stock / discontinued
+  fast_mover_low_multiplier: 2.0      # top decile of 28-day sales -> likelier to run low
+  fast_mover_percentile: 0.90
+  max_probability: 0.5
+
+priority:                             # merchandising priority 1 (lowest) .. 5 (highest)
+  base: 2.0
+  new_article_bonus: 1.5              # first sold within the last 28 days (new collection)
+  new_article_days: 28
+  high_margin_bonus: 1.0
+  high_margin_threshold: 0.60
+  promotion_bonus: 0.5
+  noise: 1.0                          # uniform noise of +-0.5
+
+# Scenarios used by the Day 18 comparison. Each overrides the base assumptions.
+scenarios:
+  base:
+    margin_shift: 0.0
+    out_of_stock_rate: 0.04
+    low_stock_rate: 0.08
+    promotion_campaign_share: 0.10
+  low_margin:                         # price pressure / higher input costs
+    margin_shift: -0.08
+    out_of_stock_rate: 0.04
+    low_stock_rate: 0.08
+    promotion_campaign_share: 0.10
+  high_margin:
+    margin_shift: 0.06
+    out_of_stock_rate: 0.04
+    low_stock_rate: 0.08
+    promotion_campaign_share: 0.10
+  tight_inventory:                    # supply disruption
+    margin_shift: 0.0
+    out_of_stock_rate: 0.10
+    low_stock_rate: 0.18
+    promotion_campaign_share: 0.10
+  loose_inventory:
+    margin_shift: 0.0
+    out_of_stock_rate: 0.01
+    low_stock_rate: 0.03
+    promotion_campaign_share: 0.10
+  heavy_promotion:                    # clearance season
+    margin_shift: 0.0
+    out_of_stock_rate: 0.04
+    low_stock_rate: 0.08
+    promotion_campaign_share: 0.25

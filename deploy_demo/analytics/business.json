@@ -1,0 +1,459 @@
+{
+  "id": "business",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "Business trade-off (P0-2, SYNTHETIC margin and stock)",
+  "synthetic": true,
+  "population": "reporting half of w01 (36,065 customers), `none` s42, base scenario",
+  "source": {
+    "path": "artifacts/experiments/p0_2_business_evaluation/results/business_evaluation/results.json",
+    "sha256": "f0b55419f92a0f36fc3028962b1bd23df3c514925335551feddf7d48d9fc01c4"
+  },
+  "values": {
+    "availability_vs_relevance_only": {
+      "map": {
+        "relative": -0.020245057,
+        "ci_low": -0.02740703,
+        "ci_high": -0.013397073,
+        "significant": true
+      },
+      "hits": {
+        "relative": 0.014891914,
+        "ci_low": 0.012009608,
+        "ci_high": 0.018094476,
+        "significant": true
+      },
+      "margin": {
+        "relative": 0.014184084,
+        "ci_low": 0.011205616,
+        "ci_high": 0.017689016,
+        "significant": true
+      }
+    },
+    "frontier_vs_fair_baseline": {
+      "0.0": {
+        "map": {
+          "relative": -0.011867004,
+          "ci_low": -0.027029004,
+          "ci_high": 0.00368114,
+          "significant": false
+        },
+        "hits": {
+          "relative": -0.000946671,
+          "ci_low": -0.012152887,
+          "ci_high": 0.010097823,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.001207807,
+          "ci_low": -0.011448096,
+          "ci_high": 0.013822267,
+          "significant": false
+        }
+      },
+      "0.05": {
+        "map": {
+          "relative": -0.016474511,
+          "ci_low": -0.032254121,
+          "ci_high": 5.386e-05,
+          "significant": false
+        },
+        "hits": {
+          "relative": 0.000631114,
+          "ci_low": -0.011044494,
+          "ci_high": 0.011995109,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.013446139,
+          "ci_low": 0.000437696,
+          "ci_high": 0.026340482,
+          "significant": true
+        }
+      },
+      "0.1": {
+        "map": {
+          "relative": -0.01526159,
+          "ci_low": -0.031577495,
+          "ci_high": 0.000742862,
+          "significant": false
+        },
+        "hits": {
+          "relative": 0.000473335,
+          "ci_low": -0.011044494,
+          "ci_high": 0.011995109,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.020695212,
+          "ci_low": 0.00758833,
+          "ci_high": 0.032957635,
+          "significant": true
+        }
+      },
+      "0.15": {
+        "map": {
+          "relative": -0.015774674,
+          "ci_low": -0.032181899,
+          "ci_high": 0.000284201,
+          "significant": false
+        },
+        "hits": {
+          "relative": -0.001262228,
+          "ci_low": -0.01294178,
+          "ci_high": 0.010255601,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.024080665,
+          "ci_low": 0.010937946,
+          "ci_high": 0.036538856,
+          "significant": true
+        }
+      },
+      "0.2": {
+        "map": {
+          "relative": -0.01830801,
+          "ci_low": -0.034837417,
+          "ci_high": -0.001691452,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.004417797,
+          "ci_low": -0.015624014,
+          "ci_high": 0.007265699,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.028724496,
+          "ci_low": 0.015444888,
+          "ci_high": 0.041913964,
+          "significant": true
+        }
+      },
+      "0.25": {
+        "map": {
+          "relative": -0.018948145,
+          "ci_low": -0.035678945,
+          "ci_high": -0.002090098,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.007888924,
+          "ci_low": -0.019564531,
+          "ci_high": 0.00410224,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.032435409,
+          "ci_low": 0.019039552,
+          "ci_high": 0.045154636,
+          "significant": true
+        }
+      },
+      "0.3": {
+        "map": {
+          "relative": -0.019507904,
+          "ci_low": -0.035620186,
+          "ci_high": -0.002352791,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.010886715,
+          "ci_low": -0.022724045,
+          "ci_high": 0.000946671,
+          "significant": false
+        },
+        "margin": {
+          "relative": 0.036477875,
+          "ci_low": 0.023033555,
+          "ci_high": 0.049767111,
+          "significant": true
+        }
+      },
+      "0.35": {
+        "map": {
+          "relative": -0.020833467,
+          "ci_low": -0.037517929,
+          "ci_high": -0.003502111,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.012306721,
+          "ci_low": -0.024775166,
+          "ci_high": -0.000315557,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.039905168,
+          "ci_low": 0.026021199,
+          "ci_high": 0.053247663,
+          "significant": true
+        }
+      },
+      "0.4": {
+        "map": {
+          "relative": -0.021692061,
+          "ci_low": -0.038802652,
+          "ci_high": -0.003817899,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.01451562,
+          "ci_low": -0.027137898,
+          "ci_high": -0.00267829,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.0438459,
+          "ci_low": 0.030213226,
+          "ci_high": 0.057068233,
+          "significant": true
+        }
+      },
+      "0.45": {
+        "map": {
+          "relative": -0.022017147,
+          "ci_low": -0.039353514,
+          "ci_high": -0.004232579,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.018460082,
+          "ci_low": -0.03108236,
+          "ci_high": -0.005991638,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.045854326,
+          "ci_low": 0.031468217,
+          "ci_high": 0.059705414,
+          "significant": true
+        }
+      },
+      "0.5": {
+        "map": {
+          "relative": -0.026233305,
+          "ci_low": -0.043685328,
+          "ci_high": -0.00848006,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.023035658,
+          "ci_low": -0.035815715,
+          "ci_high": -0.010097823,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.050735735,
+          "ci_low": 0.03688275,
+          "ci_high": 0.065760552,
+          "significant": true
+        }
+      },
+      "0.55": {
+        "map": {
+          "relative": -0.031492621,
+          "ci_low": -0.048831326,
+          "ci_high": -0.01299007,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.028242348,
+          "ci_low": -0.041184127,
+          "ci_high": -0.01451562,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.051781859,
+          "ci_low": 0.037182492,
+          "ci_high": 0.0668769,
+          "significant": true
+        }
+      },
+      "0.6": {
+        "map": {
+          "relative": -0.034963204,
+          "ci_low": -0.052907702,
+          "ci_high": -0.016456203,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.031713474,
+          "ci_low": -0.044177974,
+          "ci_high": -0.019564531,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.053537398,
+          "ci_low": 0.039065971,
+          "ci_high": 0.068494829,
+          "significant": true
+        }
+      },
+      "0.65": {
+        "map": {
+          "relative": -0.037093511,
+          "ci_low": -0.05456012,
+          "ci_high": -0.018842442,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.035184601,
+          "ci_low": -0.048915273,
+          "ci_high": -0.022554434,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.055446625,
+          "ci_low": 0.040465916,
+          "ci_high": 0.070738009,
+          "significant": true
+        }
+      },
+      "0.7": {
+        "map": {
+          "relative": -0.042203459,
+          "ci_low": -0.059932404,
+          "ci_high": -0.023394313,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.03834017,
+          "ci_low": -0.051601452,
+          "ci_high": -0.025086778,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.059068035,
+          "ci_low": 0.042927556,
+          "ci_high": 0.074270036,
+          "significant": true
+        }
+      },
+      "0.75": {
+        "map": {
+          "relative": -0.045656267,
+          "ci_low": -0.063921697,
+          "ci_high": -0.027221193,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.040706848,
+          "ci_low": -0.054275797,
+          "ci_high": -0.027137898,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.061528536,
+          "ci_low": 0.04587799,
+          "ci_high": 0.077173197,
+          "significant": true
+        }
+      },
+      "0.8": {
+        "map": {
+          "relative": -0.054366143,
+          "ci_low": -0.072756988,
+          "ci_high": -0.035001578,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.04559798,
+          "ci_low": -0.059332597,
+          "ci_high": -0.03170953,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.062326112,
+          "ci_low": 0.046177051,
+          "ci_high": 0.078204384,
+          "significant": true
+        }
+      },
+      "0.85": {
+        "map": {
+          "relative": -0.061413658,
+          "ci_low": -0.079814367,
+          "ci_high": -0.041945059,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.049384664,
+          "ci_low": -0.063273115,
+          "ci_high": -0.035022878,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.065265089,
+          "ci_low": 0.049019228,
+          "ci_high": 0.081876428,
+          "significant": true
+        }
+      },
+      "0.9": {
+        "map": {
+          "relative": -0.068689247,
+          "ci_low": -0.087675684,
+          "ci_high": -0.048921749,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.05190912,
+          "ci_low": -0.065959293,
+          "ci_high": -0.037235721,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.070030918,
+          "ci_low": 0.054044509,
+          "ci_high": 0.086001863,
+          "significant": true
+        }
+      },
+      "0.95": {
+        "map": {
+          "relative": -0.075854401,
+          "ci_low": -0.095040745,
+          "ci_high": -0.055675019,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.059798044,
+          "ci_low": -0.0751065,
+          "ci_high": -0.044962922,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.069057488,
+          "ci_low": 0.05242175,
+          "ci_high": 0.085999379,
+          "significant": true
+        }
+      },
+      "1.0": {
+        "map": {
+          "relative": -0.081451767,
+          "ci_low": -0.101472645,
+          "ci_high": -0.061320983,
+          "significant": true
+        },
+        "hits": {
+          "relative": -0.067213632,
+          "ci_low": -0.082202588,
+          "ci_high": -0.053171347,
+          "significant": true
+        },
+        "margin": {
+          "relative": 0.067510982,
+          "ci_low": 0.051220847,
+          "ci_high": 0.084403752,
+          "significant": true
+        }
+      }
+    }
+  },
+  "notes": [
+    "Margin, stock and promotions are simulated (configs/business.yaml); the margin effects are properties of those assumptions, not a demonstrated commercial uplift.",
+    "Fair baseline = relevance + availability. Purchases are real; 'realizable' discards purchases of articles the simulation marks out of stock."
+  ]
+}

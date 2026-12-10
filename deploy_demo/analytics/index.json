@@ -1,0 +1,67 @@
+{
+  "extracts": [
+    "attribution",
+    "business",
+    "drift",
+    "protocol",
+    "ranking",
+    "retrieval"
+  ],
+  "measured_model": "`none` s42 (G2 production candidate, 122 point-in-time features; not promoted)",
+  "demo_recommendations": {
+    "kind": "illustrative",
+    "rule_version": "persona-rule-v1"
+  },
+  "population": {
+    "demo_identities": 8,
+    "synthetic_personas": true,
+    "disclosure": "The 8 demo personas are synthetic (hand-written taste profiles, not customers), and their lists are illustrative: a documented rule over the product catalogue and aggregate popularity, not predictions of the trained model. Measured model results are in the technical view."
+  },
+  "demo_profiles": {
+    "demo-01": {
+      "name": "Everyday womenswear",
+      "description": "Basics and tops in neutral colours",
+      "label": "Everyday womenswear (synthetic persona)"
+    },
+    "demo-02": {
+      "name": "Young trend shopper",
+      "description": "Divided dresses, tops and denim",
+      "label": "Young trend shopper (synthetic persona)"
+    },
+    "demo-03": {
+      "name": "Menswear essentials",
+      "description": "Tops, trousers and socks",
+      "label": "Menswear essentials (synthetic persona)"
+    },
+    "demo-04": {
+      "name": "Sport and active",
+      "description": "Training wear and sports accessories",
+      "label": "Sport and active (synthetic persona)"
+    },
+    "demo-05": {
+      "name": "Parent of young children",
+      "description": "Baby and kids clothing",
+      "label": "Parent of young children (synthetic persona)"
+    },
+    "demo-06": {
+      "name": "Accessories collector",
+      "description": "Bags, jewellery and hair accessories",
+      "label": "Accessories collector (synthetic persona)"
+    },
+    "demo-07": {
+      "name": "Swim and summer",
+      "description": "Swimwear and light summer pieces",
+      "label": "Swim and summer (synthetic persona)"
+    },
+    "demo-08": {
+      "name": "Lingerie and nightwear",
+      "description": "Underwear, nightwear and tights",
+      "label": "Lingerie and nightwear (synthetic persona)"
+    },
+    "demo-new": {
+      "name": "New visitor",
+      "description": "No history: the labelled popularity fallback (aggregate, in stock)",
+      "label": "New visitor (popularity fallback)"
+    }
+  }
+}

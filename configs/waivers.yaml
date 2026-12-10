@@ -1,0 +1,5 @@
+# Gate waivers (P0-5). A waiver never changes a metric: the check keeps its measured detail and underlying status and is shown as WAIVED.
+# Required: id, check (a check id such as overall_noninferiority or segment_noninferiority:cold_start), candidate (model name),
+# approver, reason, decision (must be "waive"), expires (YYYY-MM-DD). Not waivable: fold_allowed, fold_same, population_alignment, lists_complete:*.
+# Every applied, expired, ignored or rejected waiver is written into the gate report. No waiver is active.
+waivers: []

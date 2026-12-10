@@ -1,0 +1,145 @@
+[project]
+name = "commercerank"
+version = "0.1.0"
+description = "Personalized e-commerce recommendation & ranking platform (H&M dataset)"
+authors = [
+    { name = "Kal" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.0",
+    "implicit>=0.7.3",
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "psutil>=7.2.2",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+app = [
+    "streamlit>=1.67.0",
+]
+dev = [
+    "httpx>=0.29.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "mypy>=2.4.1",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+    "playwright>=1.65.3",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+mlops = [
+    "alembic>=1.20.1",
+    "mlflow-skinny>=3",
+    "sqlalchemy>=2.1.9",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: tests that require the real raw/processed dataset or local pipeline outputs"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/commercerank/analysis/eda.py" = ["E501"]  # long SQL lines read better unwrapped
+"scripts/e2e_browser_smoke.py" = ["E501"]
+"scripts/check_mypy_baseline.py" = ["E501"]
+"scripts/check_release_scope.py" = ["E501"]
+"scripts/validate_render_blueprint.py" = ["E501"]
+"tests/unit/test_release_checks.py" = ["E501"]
+"src/commercerank/data/preprocess.py" = ["E501"]
+"notebooks/*" = ["E402", "E501"]
+"src/commercerank/evaluation/metrics.py" = ["E501"]
+"src/commercerank/retrieval/baselines.py" = ["E501"]
+"scripts/run_baselines.py" = ["E501"]
+"scripts/evaluate.py" = ["E501"]
+"src/commercerank/data/fingerprint.py" = ["E501"]
+"src/commercerank/features/customer.py" = ["E501"]
+"scripts/build_features.py" = ["E501"]
+"src/commercerank/features/product.py" = ["E501"]
+"scripts/build_product_features.py" = ["E501"]
+"scripts/run_als.py" = ["E501"]
+"src/commercerank/retrieval/als.py" = ["E501"]
+"src/commercerank/retrieval/content.py" = ["E501"]
+"tests/unit/test_content.py" = ["E501"]
+"scripts/run_content.py" = ["E501"]
+"tests/data/test_real_content.py" = ["E501"]
+"src/commercerank/retrieval/hybrid.py" = ["E501"]
+"tests/unit/test_hybrid.py" = ["E501"]
+"scripts/run_hybrid.py" = ["E501"]
+"src/commercerank/ranking/dataset.py" = ["E501"]
+"tests/unit/test_ranking_dataset.py" = ["E501"]
+"src/commercerank/ranking/train.py" = ["E501"]
+"tests/unit/test_ranking_train.py" = ["E501"]
+"scripts/build_ranking_data.py" = ["E501"]
+"scripts/train_ranker.py" = ["E501"]
+"src/commercerank/evaluation/compare.py" = ["E501"]
+"tests/unit/test_compare.py" = ["E501"]
+"scripts/evaluate_ranking.py" = ["E501"]
+"scripts/run_ablations.py" = ["E501"]
+"src/commercerank/business/simulate.py" = ["E501"]
+"tests/unit/test_business.py" = ["E501"]
+"scripts/simulate_business.py" = ["E501"]
+"src/commercerank/ranking/propensity.py" = ["E501"]
+"src/commercerank/business/scoring.py" = ["E501"]
+"tests/unit/test_propensity_scoring.py" = ["E501"]
+"scripts/train_propensity.py" = ["E501"]
+"scripts/score_commercial.py" = ["E501"]
+"tests/data/test_real_hybrid.py" = ["E501"]
+"tests/data/test_real_ranking.py" = ["E501"]
+"src/commercerank/reranking/strategies.py" = ["E501"]
+"tests/unit/test_reranking.py" = ["E501"]
+"scripts/rerank_strategies.py" = ["E501"]
+"scripts/compare_strategies.py" = ["E501"]
+"src/commercerank/serving/store.py" = ["E501"]
+"src/commercerank/serving/policy.py" = ["E501"]
+"src/commercerank/serving/metrics.py" = ["E501"]
+"src/commercerank/serving/app.py" = ["E501", "B008", "UP007"]
+"scripts/build_serving_store.py" = ["E501"]
+"tests/unit/test_api.py" = ["E501"]
+"tests/data/test_real_api.py" = ["E501"]
+"tests/integration/*" = ["E501", "TID252", "B017"]
+"tests/unit/test_monitoring.py" = ["E501"]
+"src/commercerank/monitoring/*.py" = ["E501"]
+"scripts/monitor_drift.py" = ["E501"]
+"scripts/log_mlflow.py" = ["E501"]
+"tests/unit/test_cloudwatch.py" = ["E501"]
+"scripts/publish_cloudwatch_metrics.py" = ["E501"]
+"scripts/demo.py" = ["E501"]
+"app/*.py" = ["E501", "B008"]
+"tests/unit/test_streamlit_app.py" = ["E501"]
+"scripts/evaluate_variant.py" = ["E501"]
+"scripts/score_test_week.py" = ["E501"]
+"scripts/build_demo_bundle.py" = ["E501"]
+"scripts/scan_identifiers.py" = ["E501"]
+"scripts/migrate_processed_customers_v2.py" = ["E501"]
+"scripts/container_journey.py" = ["E501"]
+"scripts/delete_customer.py" = ["E501"]
+"tests/conftest.py" = ["E501"]
+"tests/unit/test_api_modes.py" = ["E501"]
+"tests/unit/test_streamlit_client.py" = ["E501"]
+"tests/unit/test_deploy_dry_run.py" = ["E501"]
+"tests/unit/test_deletion.py" = ["E501"]
+"tests/data/test_real_demo_bundle.py" = ["E501"]
+"tests/unit/test_ui_cards.py" = ["E501"]

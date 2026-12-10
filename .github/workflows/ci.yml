@@ -1,0 +1,98 @@
+# CommerceRank CI. Needs no dataset, no private store and no production credential: the fast suite uses synthetic
+# fixtures, the demo images bake in the synthetic-persona store (tracked), and the only key is a throwaway generated per run.
+#   quality  release-scope/secret check (files + history), ruff lint and format, mypy (no new errors vs baseline),
+#            Render Blueprint (project rules + Render's published schema), fast test suite
+#   images   both Docker images, compose journey (container smoke in CI mode), real-browser smoke (Playwright Chromium)
+# Data-dependent tests (`-m data`) and the identifier scans against real ids need the private dataset: they run locally only.
+# Nothing is pushed or deployed from CI.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the secret check also scans history
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - name: Install (locked; dev + app + mlops groups)
+        run: uv sync --frozen --group app --group mlops
+      - name: Release scope and secrets (tracked files and reachable history)
+        run: uv run python scripts/check_release_scope.py --history HEAD
+      - name: Ruff lint
+        run: uv run ruff check src scripts tests app
+      - name: Ruff format
+        run: uv run ruff format --check src scripts tests app
+      - name: Mypy (no new errors against configs/mypy_baseline.txt)
+        run: uv run python scripts/check_mypy_baseline.py
+      - name: Render Blueprint (project rules + Render schema)
+        run: uv run python scripts/validate_render_blueprint.py --fetch-schema
+      - name: Fast test suite (no dataset)
+        run: uv run pytest -q -m "not data"
+
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: quality
+    env:
+      GIT_SHA: ${{ github.sha }}
+      UI_PORT: "8501"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - name: Throwaway API key for this run (masked)
+        run: |
+          key="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
+          echo "::add-mask::$key"
+          echo "COMMERCERANK_API_KEY=$key" >> "$GITHUB_ENV"
+      - name: Build both images (no push)
+        run: docker compose build
+      - name: API image has runtime dependencies only and runs as non-root
+        run: |
+          img="commercerank-api:$GIT_SHA"
+          docker run --rm "$img" python -c "import importlib.util as u; assert u.find_spec('pytest') is None and u.find_spec('mlflow') is None"
+          test "$(docker run --rm "$img" id -u)" = "10001"
+          test "$(docker run --rm commercerank-ui:$GIT_SHA id -u)" = "10001"
+      - name: Container journey (compose, CI mode)
+        run: SMOKE_CI=1 SMOKE_JSON="$RUNNER_TEMP/container_smoke.json" scripts/container_smoke_test.sh
+      - name: Real-browser smoke (Playwright Chromium)
+        run: |
+          uv run playwright install --with-deps chromium
+          docker compose up -d
+          for i in $(seq 1 90); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q ui)")" = healthy ] && break; sleep 2
+          done
+          uv run python scripts/e2e_browser_smoke.py --out "$RUNNER_TEMP/browser_smoke.json" --video-dir "$RUNNER_TEMP/demo"
+      - name: Stop containers
+        if: always()
+        run: docker compose down --remove-orphans || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-and-browser-evidence
+          path: |
+            ${{ runner.temp }}/container_smoke.json
+            ${{ runner.temp }}/browser_smoke.json
+            ${{ runner.temp }}/demo/
+          if-no-files-found: ignore

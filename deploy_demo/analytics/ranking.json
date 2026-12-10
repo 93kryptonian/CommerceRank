@@ -1,0 +1,73 @@
+{
+  "id": "ranking",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "Ranking: P0-5 paired gate, `none` vs `v1-full`",
+  "synthetic": false,
+  "population": "reporting half of w01 (36,065 customers), seeds 42/43/44",
+  "source": {
+    "path": "reports/gate_report_paired.json",
+    "sha256": "02d63ed9a910174d8e3a5797abd790c6f9c3db97610643a0ddd3067e93f9bbd9"
+  },
+  "values": {
+    "decision": "INCONCLUSIVE",
+    "promotion_performed": false,
+    "overall": {
+      "n": 36065,
+      "mean_diff": -0.000332298,
+      "ci_low": -0.000555939,
+      "ci_high": -0.000105037,
+      "tolerance": 0.0005,
+      "status": "INCONCLUSIVE"
+    },
+    "segments": {
+      "active": {
+        "n": 16195,
+        "candidate_map": 0.056622147,
+        "champion_map": 0.056751818,
+        "ci_low": -0.000497355,
+        "ci_high": 0.000246921,
+        "status": "PASS"
+      },
+      "cold_start": {
+        "n": 2678,
+        "candidate_map": 0.006863224,
+        "champion_map": 0.007851028,
+        "ci_low": -0.001809523,
+        "ci_high": -0.000238524,
+        "status": "INCONCLUSIVE"
+      },
+      "lapsed": {
+        "n": 7094,
+        "candidate_map": 0.018370804,
+        "champion_map": 0.018631613,
+        "ci_low": -0.000753808,
+        "ci_high": 0.000237323,
+        "status": "PASS"
+      },
+      "recent": {
+        "n": 10098,
+        "candidate_map": 0.017605724,
+        "champion_map": 0.018139372,
+        "ci_low": -0.000941817,
+        "ci_high": -0.000145853,
+        "status": "PASS"
+      }
+    },
+    "seed_map": {
+      "candidate": [
+        0.034537232,
+        0.034444775,
+        0.034454605
+      ],
+      "champion": [
+        0.034822731,
+        0.034883917,
+        0.034726858
+      ]
+    },
+    "coverage_min_ratio": 0.994918966
+  },
+  "notes": [
+    "INCONCLUSIVE: the 95% interval of the MAP@12 difference crosses the -0.0005 non-inferiority bound. Nothing was promoted and no waiver exists."
+  ]
+}

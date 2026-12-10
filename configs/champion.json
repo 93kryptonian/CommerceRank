@@ -1,0 +1,21 @@
+{
+  "model": "LambdaMART",
+  "fold": "w01_validation",
+  "map_12": 0.035642135,
+  "map_12_ci": [
+    0.034645869,
+    0.036643609
+  ],
+  "recall_200": 0.200860669,
+  "lists_complete": 1.0,
+  "catalog_coverage": 0.475408156,
+  "stale_slot_share": 1.8514e-05,
+  "segments": {
+    "active": 0.058004332,
+    "cold_start": 0.009050444,
+    "lapsed": 0.019302365,
+    "recent": 0.018191018
+  },
+  "best_baseline_map_12": 0.024449264,
+  "n_customers": 72019
+}

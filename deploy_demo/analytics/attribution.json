@@ -1,0 +1,45 @@
+{
+  "id": "attribution",
+  "built_at": "2026-12-04T04:33:38",
+  "title": "P0-1: what the snapshot attributes contribute",
+  "synthetic": false,
+  "population": "reporting half of w01 (36,065 customers), 3 seeds",
+  "source": {
+    "path": "artifacts/experiments/p0_1_attribution/analysis/attribution/attribution.json",
+    "sha256": "f88d5422d8eff0ceeca039ffea4cdd2e87330acca8353c0bc1764f9facbf6518"
+  },
+  "values": {
+    "map_12_mean": {
+      "v1-full": 0.034811168609471276,
+      "age-only": 0.03495704119407424,
+      "no-age": 0.03460383032592856,
+      "none": 0.0344788707217867,
+      "placebo": 0.034388388446106304
+    },
+    "diff_vs_v1_full": {
+      "age-only": {
+        "mean_diff": 0.0001458725846029643,
+        "ci_low": -6.043217401472138e-05,
+        "ci_high": 0.0003498285204966627
+      },
+      "no-age": {
+        "mean_diff": -0.00020733828354270865,
+        "ci_low": -0.0004237901607209931,
+        "ci_high": 1.0995930367130722e-05
+      },
+      "none": {
+        "mean_diff": -0.00033229788768457126,
+        "ci_low": -0.0005559394134535288,
+        "ci_high": -0.00010503700078856883
+      },
+      "placebo": {
+        "mean_diff": -0.0004227801633649691,
+        "ci_low": -0.0005702760222747865,
+        "ci_high": -0.00027303501115185096
+      }
+    }
+  },
+  "notes": [
+    "`none` (122 point-in-time features) is the G2 production candidate; `v1-full` (with snapshot attributes) is the historical research benchmark. Dependence on the snapshot attributes is shown; leakage is neither proved nor excluded."
+  ]
+}

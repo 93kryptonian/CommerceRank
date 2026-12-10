@@ -1,0 +1,52 @@
+# Content-based retrieval tuning plan (Day 11). Same protocol as ALS: tune on train folds, report on validation,
+# test fold never used. Selection metric: mean Recall@200 on NEW-to-customer label pairs.
+tuning_folds: [w02_train, w03_train]
+report_fold: w01_validation
+select: {n: 200, filter_liked: true}
+select_metric_k: 200
+
+base:                          # profile / search settings used while comparing similarity definitions
+  top_k: 30
+  candidate_days: 28
+  profile_days: 90
+  profile_items: 10
+  half_life_days: 30.0
+
+# Stage 1: what makes two articles similar? (weights not listed are 0 unless inherited from `metadata`)
+metadata: {w_product: 3.0, w_type: 3.0, w_group: 1.0, w_garment: 1.5, w_index: 0.5, w_section: 0.5, w_colour: 1.0, w_colour_master: 0.5, w_appearance: 0.5}
+stage_1:
+  variants_only:   {w_product: 1.0}
+  metadata:        {}
+  type_heavy:      {w_type: 4.0, w_garment: 2.0}
+  colour_heavy:    {w_colour: 2.0, w_colour_master: 1.0}
+  text_only:       {w_product: 0.0, w_type: 0.0, w_group: 0.0, w_garment: 0.0, w_index: 0.0, w_section: 0.0, w_colour: 0.0, w_colour_master: 0.0, w_appearance: 0.0, w_text: 1.0}
+  metadata_text2:  {w_text: 2.0}
+  metadata_text5:  {w_text: 5.0}
+
+# Stage 2: profile and search depth around the best similarity definition
+stage_2:
+  - {profile_days: 28}
+  - {profile_days: 365}
+  - {profile_items: 5}
+  - {profile_items: 20}
+  - {half_life_days: 7.0}
+  - {half_life_days: 90.0}
+  - {top_k: 15}
+  - {top_k: 60}
+  - {candidate_days: 14}
+  - {candidate_days: 84}
+
+# Stage 3: combinations of the stage-2 winners (one-factor-at-a-time cannot see interactions), applied on top of the
+# best stage-2 config. profile_days up to 720 extends the stage-2 edge (365).
+stage_3:
+  - {profile_days: 365, profile_items: 20, top_k: 60, candidate_days: 14}
+  - {profile_days: 365, profile_items: 20, top_k: 60}
+  - {profile_days: 720, profile_items: 20, top_k: 60, candidate_days: 14}
+  - {profile_days: 720, profile_items: 40, top_k: 60, candidate_days: 14}
+  - {profile_days: 720, profile_items: 40, top_k: 100, candidate_days: 14, half_life_days: 90.0}
+  - {profile_days: 365, profile_items: 40, top_k: 100, candidate_days: 14, half_life_days: 90.0}
+
+final:
+  content_quotas: [0, 25, 50, 100, 200]     # hybrid preview: own articles -> X content articles -> popularity
+  list_length: 200
+  text_dim: 64
